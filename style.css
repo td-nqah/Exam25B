@@ -202,8 +202,8 @@ body {
 }
 
 .mini-input {
-  width: 92px;
-  padding: 6px 10px;
+  width: 115px;
+  padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 0.84rem;
