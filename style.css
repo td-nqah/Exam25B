@@ -425,8 +425,8 @@ body {
 
 .stamp-certified {
   position: absolute;
-  top: 32px;
-  right: 0;
+  top: 36px;
+  right: 10px;
   width: 68px;
   height: auto;
   pointer-events: none;
