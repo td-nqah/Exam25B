@@ -209,16 +209,16 @@
           <div class="input-row">
             <label class="field">
               <span>GPA hiện tại (0 - 4.0)</span>
-              <input type="number" id="currentGpa" min="0" max="4" step="0.01" value="3.05" />
+              <input type="number" id="currentGpa" min="0" max="4" step="0.01" placeholder="VD: 3.05" />
             </label>
             <label class="field">
               <span>Số tín chỉ đã tích lũy</span>
-              <input type="number" id="completedCredits" min="0" max="200" step="1" value="40" />
+              <input type="number" id="completedCredits" min="0" max="200" step="1" placeholder="VD: 40" />
             </label>
           </div>
           <div class="projected-bar">
-            <span>GPA dự kiến sau kỳ: <strong id="projectedGpa">3.20</strong></span>
-            <span id="projectedRank">Kỳ này: 3.50 - Giỏi</span>
+            <span>GPA dự kiến sau kỳ: <strong id="projectedGpa">-</strong></span>
+            <span id="projectedRank">Nhập GPA và số tín chỉ để tính</span>
           </div>
         </div>
       </div>
@@ -364,11 +364,20 @@
     }
 
     function updateCalculator() {
-      const currentGpa = Math.min(4, Math.max(0, Number(document.getElementById("currentGpa").value) || 0));
-      const completedCredits = Math.max(0, Number(document.getElementById("completedCredits").value) || 0);
-      const totalCredits = completedCredits + TERM_CREDITS;
+      const gpaRaw = document.getElementById("currentGpa").value;
+      const creditsRaw = document.getElementById("completedCredits").value;
       const termPoints = SUBJECTS.reduce((sum, sub, i) => sum + sub.credits * selectedGrades[i], 0);
       const termGpa = termPoints / TERM_CREDITS;
+
+      if (gpaRaw === "" || creditsRaw === "") {
+        document.getElementById("projectedGpa").textContent = "-";
+        document.getElementById("projectedRank").textContent = `Kỳ này: ${termGpa.toFixed(2)} - Nhập GPA & tín chỉ để tính`;
+        return;
+      }
+
+      const currentGpa = Math.min(4, Math.max(0, Number(gpaRaw) || 0));
+      const completedCredits = Math.max(0, Number(creditsRaw) || 0);
+      const totalCredits = completedCredits + TERM_CREDITS;
       const newGpa = (currentGpa * completedCredits + termPoints) / totalCredits;
 
       document.getElementById("projectedGpa").textContent = newGpa.toFixed(2);
