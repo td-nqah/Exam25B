@@ -194,6 +194,35 @@ body {
   color: #ffffff;
 }
 
+.score-136 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-input {
+  width: 92px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: #f9fafb;
+  color: var(--text);
+}
+
+.mini-input:focus {
+  outline: 2px solid var(--accent);
+  background: var(--surface);
+}
+
+.ck-needed {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
 /* Bento Grid */
 .bento-grid {
   display: grid;
