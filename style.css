@@ -415,6 +415,20 @@ body {
   flex-shrink: 0;
 }
 
+.exam-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stamp-certified {
+  width: 52px;
+  height: 52px;
+  opacity: 0.9;
+}
+
 .pill-major {
   background: var(--major-bg);
   color: var(--major-text);
