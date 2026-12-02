@@ -217,30 +217,6 @@
             </label>
           </div>
         </div>
-
-        <div class="bento-card target-card">
-          <span class="stat-label">Giữ / Lên Khá (&ge; 2.50)</span>
-          <span class="target-value" id="needKha">-</span>
-          <span class="target-hint" id="hintKha"></span>
-        </div>
-
-        <div class="bento-card target-card target-highlight">
-          <span class="stat-label">Giữ / Lên Giỏi (&ge; 3.20)</span>
-          <span class="target-value" id="needGioi">-</span>
-          <span class="target-hint" id="hintGioi"></span>
-        </div>
-
-        <div class="bento-card target-card">
-          <span class="stat-label">Lên Xuất sắc (&ge; 3.60)</span>
-          <span class="target-value" id="needXuatSac">-</span>
-          <span class="target-hint" id="hintXuatSac"></span>
-        </div>
-
-        <div class="bento-card target-card">
-          <span class="stat-label">GPA dự kiến sau kỳ</span>
-          <span class="target-value" id="projectedGpa">-</span>
-          <span class="target-hint" id="projectedRank"></span>
-        </div>
       </div>
 
       <div class="section-heading">
@@ -383,33 +359,7 @@
       return { text: `${needed.toFixed(2)} / 4.0`, hint: `TB khoảng mức ${letter}` };
     }
 
-    function updateCalculator() {
-      const currentGpa = Math.min(4, Math.max(0, Number(document.getElementById("currentGpa").value) || 0));
-      const completedCredits = Math.max(0, Number(document.getElementById("completedCredits").value) || 0);
-      const totalCredits = completedCredits + TERM_CREDITS;
-
-      const calcTarget = (target) =>
-        (target * totalCredits - currentGpa * completedCredits) / TERM_CREDITS;
-
-      const kha = formatNeeded(calcTarget(2.5));
-      document.getElementById("needKha").textContent = kha.text;
-      document.getElementById("hintKha").textContent = kha.hint;
-
-      const gioi = formatNeeded(calcTarget(3.2));
-      document.getElementById("needGioi").textContent = gioi.text;
-      document.getElementById("hintGioi").textContent = gioi.hint;
-
-      const xs = formatNeeded(calcTarget(3.6));
-      document.getElementById("needXuatSac").textContent = xs.text;
-      document.getElementById("hintXuatSac").textContent = xs.hint;
-
-      const termPoints = SUBJECTS.reduce((sum, sub, i) => sum + sub.credits * selectedGrades[i], 0);
-      const termGpa = termPoints / TERM_CREDITS;
-      const newGpa = (currentGpa * completedCredits + termPoints) / totalCredits;
-
-      document.getElementById("projectedGpa").textContent = newGpa.toFixed(2);
-      document.getElementById("projectedRank").textContent = `Kỳ này: ${termGpa.toFixed(2)} - ${getRank(newGpa)}`;
-    }
+    function updateCalculator() {}
 
     document.getElementById("currentGpa").addEventListener("input", updateCalculator);
     document.getElementById("completedCredits").addEventListener("input", updateCalculator);
