@@ -519,4 +519,15 @@ body {
     align-items: flex-start;
     gap: 6px;
   }
+
+  .exam-badges {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stamp-certified {
+    position: static;
+    width: 44px;
+  }
 }
