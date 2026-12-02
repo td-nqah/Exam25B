@@ -308,25 +308,29 @@
 
     function renderSubjects() {
       subjectListEl.innerHTML = SUBJECTS.map((sub, idx) => {
-        const options = GRADES.map((g) =>
-          `<option value="${g.value}" ${g.value === selectedGrades[idx] ? "selected" : ""}>${g.label}</option>`
-        ).join("");
+        const pills = GRADES.map((g) => {
+          const short = g.label.split(" ")[0];
+          const active = g.value === selectedGrades[idx] ? "active" : "";
+          return `<button type="button" class="grade-pill ${active}" data-index="${idx}" data-value="${g.value}" title="${g.label}">${short}</button>`;
+        }).join("");
         return `
           <div class="exam-item grade-row">
             <div class="exam-body">
               <div class="exam-title">${sub.name}</div>
               <div class="exam-meta"><span>${sub.credits} tín chỉ</span></div>
             </div>
-            <select class="grade-select" data-index="${idx}" aria-label="Điểm ${sub.name}">
-              ${options}
-            </select>
+            <div class="grade-pills" role="group" aria-label="Điểm ${sub.name}">
+              ${pills}
+            </div>
           </div>
         `;
       }).join("");
 
-      subjectListEl.querySelectorAll(".grade-select").forEach((sel) => {
-        sel.addEventListener("change", (e) => {
-          selectedGrades[Number(e.target.dataset.index)] = Number(e.target.value);
+      subjectListEl.querySelectorAll(".grade-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.index);
+          selectedGrades[idx] = Number(btn.dataset.value);
+          renderSubjects();
           updateCalculator();
         });
       });
