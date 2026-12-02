@@ -494,6 +494,10 @@ body {
     font-size: 0.76rem;
   }
 
+  .mini-input {
+    font-size: 16px;
+  }
+
   .bento-card {
     padding: 14px;
   }
