@@ -36,6 +36,145 @@ body {
   gap: 16px;
 }
 
+.tab-bar {
+  display: inline-flex;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+  align-self: center;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.bento-full {
+  grid-column: span 4;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  background: #fafafa;
+}
+
+.field input:focus {
+  outline: 2px solid var(--accent);
+  background: var(--surface);
+}
+
+.target-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.target-highlight {
+  background: var(--accent-soft);
+  border-color: #bfdbfe;
+}
+
+.target-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.target-highlight .target-value {
+  color: var(--accent);
+}
+
+.target-hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.section-heading h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.reset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.grade-row {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grade-select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #fafafa;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
 /* Bento Grid */
 .bento-grid {
   display: grid;
@@ -248,8 +387,18 @@ body {
 
   .bento-hero,
   .bento-period,
-  .bento-location {
+  .bento-location,
+  .bento-full {
     grid-column: span 2;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-row {
+    flex-direction: row;
+    align-items: center;
   }
 
   .bento-card {
