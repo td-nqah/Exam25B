@@ -416,17 +416,21 @@ body {
 }
 
 .exam-badges {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
   flex-shrink: 0;
 }
 
 .stamp-certified {
+  position: absolute;
+  top: 32px;
+  right: 0;
   width: 52px;
   height: 52px;
   opacity: 0.9;
+  pointer-events: none;
 }
 
 .pill-major {
