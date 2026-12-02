@@ -216,6 +216,10 @@
               <input type="number" id="completedCredits" min="0" max="200" step="1" value="40" />
             </label>
           </div>
+          <div class="projected-bar">
+            <span>GPA dự kiến sau kỳ: <strong id="projectedGpa">3.20</strong></span>
+            <span id="projectedRank">Kỳ này: 3.50 - Giỏi</span>
+          </div>
         </div>
       </div>
 
@@ -359,7 +363,17 @@
       return { text: `${needed.toFixed(2)} / 4.0`, hint: `TB khoảng mức ${letter}` };
     }
 
-    function updateCalculator() {}
+    function updateCalculator() {
+      const currentGpa = Math.min(4, Math.max(0, Number(document.getElementById("currentGpa").value) || 0));
+      const completedCredits = Math.max(0, Number(document.getElementById("completedCredits").value) || 0);
+      const totalCredits = completedCredits + TERM_CREDITS;
+      const termPoints = SUBJECTS.reduce((sum, sub, i) => sum + sub.credits * selectedGrades[i], 0);
+      const termGpa = termPoints / TERM_CREDITS;
+      const newGpa = (currentGpa * completedCredits + termPoints) / totalCredits;
+
+      document.getElementById("projectedGpa").textContent = newGpa.toFixed(2);
+      document.getElementById("projectedRank").textContent = `Kỳ này: ${termGpa.toFixed(2)} - ${getRank(newGpa)}`;
+    }
 
     document.getElementById("currentGpa").addEventListener("input", updateCalculator);
     document.getElementById("completedCredits").addEventListener("input", updateCalculator);

@@ -109,6 +109,25 @@ body {
   background: var(--surface);
 }
 
+.projected-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.projected-bar strong {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
 .target-card {
   display: flex;
   flex-direction: column;
