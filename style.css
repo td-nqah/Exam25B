@@ -481,8 +481,17 @@ body {
   }
 
   .grade-row {
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grade-pills {
+    gap: 4px;
+  }
+
+  .grade-pill {
+    padding: 5px 8px;
+    font-size: 0.76rem;
   }
 
   .bento-card {
