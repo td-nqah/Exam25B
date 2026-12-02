@@ -427,9 +427,8 @@ body {
   position: absolute;
   top: 32px;
   right: 0;
-  width: 52px;
-  height: 52px;
-  opacity: 0.9;
+  width: 68px;
+  height: auto;
   pointer-events: none;
 }
 
