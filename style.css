@@ -442,6 +442,25 @@ body {
   color: var(--general-text);
 }
 
+.pill-done {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.exam-done {
+  background: #f3f4f6;
+}
+
+.exam-done .exam-when,
+.exam-done .exam-title,
+.exam-done .exam-meta,
+.exam-done .exam-code,
+.exam-done .pill-major,
+.exam-done .pill-general {
+  opacity: 0.55;
+  filter: grayscale(85%);
+}
+
 .exam-meta {
   display: flex;
   flex-wrap: wrap;
