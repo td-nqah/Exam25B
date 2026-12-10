@@ -522,6 +522,7 @@ body {
   }
 
   .exam-item {
+    position: relative;
     flex-direction: column;
     gap: 10px;
     padding: 14px;
@@ -559,7 +560,10 @@ body {
   }
 
   .stamp-certified {
-    position: static;
-    width: 44px;
+    position: absolute;
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    width: 46px;
   }
 }
