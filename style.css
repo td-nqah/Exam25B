@@ -554,6 +554,7 @@ body {
   }
 
   .exam-badges {
+    position: static;
     flex-direction: row;
     align-items: center;
     gap: 10px;
