@@ -3,25 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lịch thi KTHP - Lớp 2505HTTB</title>
+  <title>2505HTTB - Lịch thi &amp; GPA</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="page">
-    <!-- Tab Switcher -->
+    <!-- Navigation Tabs -->
     <nav class="tab-bar" role="tablist" aria-label="Chuyển chức năng">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="schedule">Lịch thi</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="gpa">Tính điểm</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="grades">Tính điểm</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="plan">Kế hoạch GPA</button>
     </nav>
 
     <!-- TAB 1: LỊCH THI -->
     <section id="tab-schedule" class="tab-panel active">
-      <header class="bento-grid">
-        <div class="bento-card bento-hero bento-full">
-          <span class="eyebrow">Học kỳ III - Khóa 2025–2029</span>
-          <h1>Lịch thi kết thúc học phần</h1>
-          <p class="hero-sub">Lớp <strong>2505HTTB</strong></p>
-        </div>
+      <header class="card hero-card">
+        <span class="eyebrow">Học kỳ III - Khóa 2025–2029</span>
+        <h1>Lịch thi kết thúc học phần</h1>
+        <p class="hero-sub">Lớp <strong>2505HTTB</strong></p>
       </header>
 
       <main class="exam-list" aria-label="Danh sách môn thi">
@@ -110,68 +109,131 @@
       </main>
     </section>
 
-    <!-- TAB 2: TÍNH ĐIỂM & MỤC TIÊU -->
-    <section id="tab-gpa" class="tab-panel" hidden>
-      <div class="bento-grid">
-        <div class="bento-card bento-full">
-          <h1>Tính điểm mục tiêu</h1>
-          <div class="input-row">
-            <label class="field">
-              <span>GPA hiện tại (0 - 4.0)</span>
-              <input type="number" id="currentGpa" min="0" max="4" step="0.01" placeholder="VD: 3.05" />
-            </label>
-            <label class="field">
-              <span>Số tín chỉ đã tích lũy</span>
-              <input type="number" id="completedCredits" min="0" max="200" step="1" placeholder="VD: 40" />
-            </label>
-          </div>
-          <div class="projected-bar">
-            <span>GPA dự kiến sau kỳ: <strong id="projectedGpa">-</strong></span>
-            <span id="projectedRank">Nhập GPA và số tín chỉ để tính</span>
-          </div>
-          <div class="target-inline" id="targetInline"></div>
+    <!-- TAB 2: TÍNH ĐIỂM THÀNH PHẦN (1-3-6) -->
+    <section id="tab-grades" class="tab-panel" hidden>
+      <div class="card summary-banner">
+        <div>
+          <span class="stat-label">Điểm trung bình kỳ này (đã nhập)</span>
+          <div class="banner-score" id="termGpaDisplay">-</div>
         </div>
-      </div>
-
-      <div class="section-heading">
-        <h2>Kiểm tra điểm các môn:</h2>
-        <button type="button" class="reset-btn" id="resetGrades">Đặt lại</button>
+        <button type="button" class="reset-btn" id="resetScores">Đặt lại</button>
       </div>
 
       <div class="exam-list" id="subjectList"></div>
+    </section>
+
+    <!-- TAB 3: KẾ HOẠCH GPA -->
+    <section id="tab-plan" class="tab-panel" hidden>
+      <div class="card plan-card">
+        <div class="plan-header">
+          <div>
+            <span class="stat-label">Hiện tại</span>
+            <div class="current-gpa-line">
+              <strong id="planCurrentDisplay">-</strong>
+              <span id="planCreditsDisplay">/ 4.0 - Chưa nhập tín chỉ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <label class="field">
+            <span>GPA hiện tại (0 - 4.0)</span>
+            <input type="number" id="planGpa" min="0" max="4" step="0.01" placeholder="VD: 2.98" />
+          </label>
+          <label class="field">
+            <span>Tín chỉ đã tích lũy</span>
+            <input type="number" id="planDoneCredits" min="0" max="200" step="1" placeholder="VD: 37" />
+          </label>
+        </div>
+
+        <div class="field-group">
+          <label class="field">
+            <span>GPA mục tiêu</span>
+            <input type="number" id="planTargetGpa" min="0" max="4" step="0.01" value="3.2" />
+          </label>
+          <div class="target-pills" role="group" aria-label="Chọn nhanh mục tiêu">
+            <button type="button" class="target-pill" data-target="2.5">Khá - 2.5</button>
+            <button type="button" class="target-pill active" data-target="3.2">Giỏi - 3.2</button>
+            <button type="button" class="target-pill" data-target="3.6">Xuất sắc - 3.6</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field">
+            <span>Tổng tín chỉ chương trình</span>
+            <input type="number" id="planTotalCredits" min="1" max="250" step="1" value="130" />
+          </label>
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-fill" id="planProgressFill" style="width: 0%"></div>
+            </div>
+            <span class="progress-label" id="planProgressText">Đã tích lũy 0/130 tín chỉ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card result-card" id="planResultCard">
+        <div class="result-top">
+          <h2 id="planResultTitle">Nhập GPA &amp; tín chỉ hiện tại</h2>
+          <span class="muted-text" id="planRemainingCourses"></span>
+        </div>
+        <p class="result-sub" id="planNeededAvg"></p>
+
+        <div class="plan-metrics" id="planMetrics" hidden>
+          <div class="metric-box">
+            <span class="metric-big" id="planBudget">-</span>
+            <span class="metric-caption">lượt được dưới A</span>
+          </div>
+          <div class="metric-box metric-guide">
+            <span class="metric-guide-title">Mỗi môn dưới A dùng</span>
+            <div class="guide-chips">
+              <span>B+ -1</span>
+              <span>B -2</span>
+              <span>C+ -3</span>
+              <span>C -4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ways-section" id="planWaysSection" hidden>
+          <h3>Các cách đạt (ước lượng cho số môn còn lại)</h3>
+          <div class="ways-table-wrap">
+            <table class="ways-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>A+ (4.0)</th>
+                  <th>A (3.7)</th>
+                  <th>B+ (3.5)</th>
+                  <th>B (3.0)</th>
+                  <th>C (2.0)</th>
+                </tr>
+              </thead>
+              <tbody id="planWaysBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 
   <script>
     const SUBJECTS = [
       { name: "Cấu trúc dữ liệu và giải thuật", credits: 3 },
-      { name: "Xác suất và thống kê", credits: 3 },
       { name: "Lịch sử Đảng Cộng sản Việt Nam", credits: 2 },
+      { name: "Xác suất và thống kê", credits: 3 },
       { name: "Lập trình hướng đối tượng", credits: 3 },
       { name: "Chủ nghĩa xã hội khoa học", credits: 3 },
       { name: "Phân tích và thiết kế hệ thống thông tin", credits: 3 },
       { name: "Cấu trúc máy tính và hệ điều hành", credits: 3 }
     ];
 
-    const GRADES = [
-      { label: "A+ (4.0)", value: 4.0, min10: 8.95 },
-      { label: "A (3.7)", value: 3.7, min10: 8.45 },
-      { label: "B+ (3.5)", value: 3.5, min10: 7.95 },
-      { label: "B (3.0)", value: 3.0, min10: 6.95 },
-      { label: "C+ (2.5)", value: 2.5, min10: 6.45 },
-      { label: "C (2.0)", value: 2.0, min10: 5.45 },
-      { label: "D+ (1.5)", value: 1.5, min10: 4.95 },
-      { label: "D (1.0)", value: 1.0, min10: 3.95 },
-      { label: "F (0.0)", value: 0.0, min10: 0.0 }
-    ];
-
-    const TERM_CREDITS = 20;
-
     // Tab switching
     const tabBtns = document.querySelectorAll(".tab-btn");
     const panels = {
       schedule: document.getElementById("tab-schedule"),
-      gpa: document.getElementById("tab-gpa")
+      grades: document.getElementById("tab-grades"),
+      plan: document.getElementById("tab-plan")
     };
 
     tabBtns.forEach((btn) => {
@@ -190,121 +252,283 @@
       });
     });
 
-    // Render subject grade selectors
+    // TAB 2: 1-3-6 Score Calculator
+    const scores = SUBJECTS.map(() => ({ cc: "", gk: "", ck: "" }));
     const subjectListEl = document.getElementById("subjectList");
-    const selectedGrades = SUBJECTS.map(() => 3.5);
-    const componentScores = SUBJECTS.map(() => ({ cc: "", gk: "" }));
 
-    function calcFinalNeeded(idx) {
-      const { cc, gk } = componentScores[idx];
-      if (cc === "" && gk === "") return "Nhập CC & GK để xem điểm thi cần đạt";
-      const ccVal = Math.min(10, Math.max(0, Number(cc) || 0));
-      const gkVal = Math.min(10, Math.max(0, Number(gk) || 0));
-      const gradeObj = GRADES.find((g) => g.value === selectedGrades[idx]);
-      const min10 = gradeObj ? gradeObj.min10 : 0;
-      const needed = (min10 - 0.1 * ccVal - 0.3 * gkVal) / 0.6;
-      if (needed <= 0) return `Cuối kỳ (60%): Chỉ cần qua điểm liệt`;
-      const ckRounded = Math.ceil(needed * 10 - 1e-9) / 10;
-      if (ckRounded > 10) return `Cuối kỳ (60%): Không thể đạt (${ckRounded.toFixed(1)} > 10)`;
-      return `Cuối kỳ (60%) cần: ${ckRounded.toFixed(1)} / 10`;
+    function roundHalfUp1(num) {
+      return Math.round((num + 1e-9) * 10) / 10;
+    }
+
+    function classify10(score10) {
+      if (score10 >= 8.95) return { letter: "A+", gpa: 4.0, cls: "grade-a" };
+      if (score10 >= 8.45) return { letter: "A", gpa: 3.7, cls: "grade-a" };
+      if (score10 >= 7.95) return { letter: "B+", gpa: 3.5, cls: "grade-b" };
+      if (score10 >= 6.95) return { letter: "B", gpa: 3.0, cls: "grade-b" };
+      if (score10 >= 6.45) return { letter: "C+", gpa: 2.5, cls: "grade-c" };
+      if (score10 >= 5.45) return { letter: "C", gpa: 2.0, cls: "grade-c" };
+      if (score10 >= 4.95) return { letter: "D+", gpa: 1.5, cls: "grade-d" };
+      if (score10 >= 3.95) return { letter: "D", gpa: 1.0, cls: "grade-d" };
+      return { letter: "F", gpa: 0.0, cls: "grade-f" };
+    }
+
+    function evaluateSubject(idx) {
+      const { cc, gk, ck } = scores[idx];
+      if (cc === "" || gk === "" || ck === "") {
+        if (cc !== "" && gk !== "" && ck === "") {
+          const ccV = Math.min(10, Math.max(0, Number(cc) || 0));
+          const gkV = Math.min(10, Math.max(0, Number(gk) || 0));
+          const needBPlus = Math.ceil(((7.95 - 0.1 * ccV - 0.3 * gkV) / 0.6) * 10 - 1e-9) / 10;
+          const needA = Math.ceil(((8.45 - 0.1 * ccV - 0.3 * gkV) / 0.6) * 10 - 1e-9) / 10;
+          const txtB = needBPlus > 10 ? "B+ (>10)" : `B+ cần ${Math.max(0, needBPlus).toFixed(1)}`;
+          const txtA = needA > 10 ? "A (>10)" : `A cần ${Math.max(0, needA).toFixed(1)}`;
+          return { ready: false, hint: `Gợi ý CK: ${txtB} - ${txtA}` };
+        }
+        return { ready: false, hint: "Nhập đủ CC, GK, CK để tính điểm TB" };
+      }
+
+      const ccV = Math.min(10, Math.max(0, Number(cc) || 0));
+      const gkV = Math.min(10, Math.max(0, Number(gk) || 0));
+      const ckV = Math.min(10, Math.max(0, Number(ck) || 0));
+      const raw = 0.1 * ccV + 0.3 * gkV + 0.6 * ckV;
+      const rounded = roundHalfUp1(raw);
+      const rank = classify10(raw);
+      return { ready: true, score10: rounded, ...rank };
+    }
+
+    function updateSubjectResult(idx) {
+      const box = document.getElementById(`sub-res-${idx}`);
+      const info = evaluateSubject(idx);
+      if (!info.ready) {
+        box.innerHTML = `<span class="sub-hint">${info.hint}</span>`;
+      } else {
+        box.innerHTML = `
+          <span class="sub-score10">TB: <strong>${info.score10.toFixed(1)}</strong> / 10</span>
+          <span class="grade-badge ${info.cls}">Loại ${info.letter} (${info.gpa.toFixed(1)})</span>
+        `;
+      }
+      updateTermSummary();
+    }
+
+    function updateTermSummary() {
+      let totalPts = 0;
+      let totalCr = 0;
+      SUBJECTS.forEach((sub, i) => {
+        const info = evaluateSubject(i);
+        if (info.ready) {
+          totalPts += sub.credits * info.gpa;
+          totalCr += sub.credits;
+        }
+      });
+      const el = document.getElementById("termGpaDisplay");
+      if (totalCr === 0) {
+        el.textContent = "-";
+      } else {
+        const gpa = totalPts / totalCr;
+        el.textContent = `${gpa.toFixed(2)} / 4.0 (${totalCr} TC)`;
+      }
     }
 
     function renderSubjects() {
-      subjectListEl.innerHTML = SUBJECTS.map((sub, idx) => {
-        const pills = GRADES.map((g) => {
-          const short = g.label.split(" ")[0];
-          const active = g.value === selectedGrades[idx] ? "active" : "";
-          return `<button type="button" class="grade-pill ${active}" data-index="${idx}" data-value="${g.value}" title="${g.label}">${short}</button>`;
-        }).join("");
-        return `
-          <div class="exam-item grade-row">
-            <div class="exam-body">
+      subjectListEl.innerHTML = SUBJECTS.map((sub, idx) => `
+        <div class="card subject-card">
+          <div class="subject-head">
+            <div>
               <div class="exam-title">${sub.name}</div>
               <div class="exam-meta"><span>${sub.credits} tín chỉ</span><span>-</span><span>Hệ số 1-3-6</span></div>
             </div>
-            <div class="grade-pills" role="group" aria-label="Điểm ${sub.name}">
-              ${pills}
-            </div>
-            <div class="score-136">
-              <input type="number" class="mini-input" data-type="cc" data-index="${idx}" min="0" max="10" step="0.1" placeholder="CC (10%)" value="${componentScores[idx].cc}" />
-              <input type="number" class="mini-input" data-type="gk" data-index="${idx}" min="0" max="10" step="0.1" placeholder="GK (30%)" value="${componentScores[idx].gk}" />
-              <span class="ck-needed" id="ck-${idx}">${calcFinalNeeded(idx)}</span>
-            </div>
           </div>
-        `;
-      }).join("");
-
-      subjectListEl.querySelectorAll(".grade-pill").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.index);
-          selectedGrades[idx] = Number(btn.dataset.value);
-          renderSubjects();
-          updateCalculator();
-        });
-      });
+          <div class="score-inputs">
+            <label class="mini-field">
+              <span>CC (10%)</span>
+              <input type="number" class="mini-input" data-type="cc" data-index="${idx}" min="0" max="10" step="0.1" placeholder="0 - 10" value="${scores[idx].cc}" />
+            </label>
+            <label class="mini-field">
+              <span>GK (30%)</span>
+              <input type="number" class="mini-input" data-type="gk" data-index="${idx}" min="0" max="10" step="0.1" placeholder="0 - 10" value="${scores[idx].gk}" />
+            </label>
+            <label class="mini-field">
+              <span>CK (60%)</span>
+              <input type="number" class="mini-input" data-type="ck" data-index="${idx}" min="0" max="10" step="0.1" placeholder="0 - 10" value="${scores[idx].ck}" />
+            </label>
+          </div>
+          <div class="sub-result" id="sub-res-${idx}"></div>
+        </div>
+      `).join("");
 
       subjectListEl.querySelectorAll(".mini-input").forEach((inp) => {
         inp.addEventListener("input", (e) => {
           const idx = Number(e.target.dataset.index);
-          componentScores[idx][e.target.dataset.type] = e.target.value;
-          document.getElementById(`ck-${idx}`).textContent = calcFinalNeeded(idx);
+          scores[idx][e.target.dataset.type] = e.target.value;
+          updateSubjectResult(idx);
         });
       });
+
+      SUBJECTS.forEach((_, idx) => updateSubjectResult(idx));
     }
 
-    function getRank(gpa) {
-      if (gpa >= 3.6) return "Xuất sắc";
-      if (gpa >= 3.2) return "Giỏi";
-      if (gpa >= 2.5) return "Khá";
-      if (gpa >= 2.0) return "Trung bình";
-      return "Yếu";
+    document.getElementById("resetScores").addEventListener("click", () => {
+      scores.forEach((s) => { s.cc = ""; s.gk = ""; s.ck = ""; });
+      renderSubjects();
+    });
+
+    renderSubjects();
+
+    // TAB 3: GPA Planner
+    const planGpaEl = document.getElementById("planGpa");
+    const planDoneEl = document.getElementById("planDoneCredits");
+    const planTargetEl = document.getElementById("planTargetGpa");
+    const planTotalEl = document.getElementById("planTotalCredits");
+    const targetPills = document.querySelectorAll(".target-pill");
+
+    targetPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        targetPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        planTargetEl.value = pill.dataset.target;
+        updatePlan();
+      });
+    });
+
+    planTargetEl.addEventListener("input", () => {
+      const val = Number(planTargetEl.value);
+      targetPills.forEach((p) => p.classList.toggle("active", Number(p.dataset.target) === val));
+      updatePlan();
+    });
+
+    [planGpaEl, planDoneEl, planTotalEl].forEach((el) => el.addEventListener("input", updatePlan));
+
+    function getTargetLabel(t) {
+      if (t >= 3.6) return `Xuất sắc (${t.toFixed(2)})`;
+      if (t >= 3.2) return `Giỏi (${t.toFixed(2)})`;
+      if (t >= 2.5) return `Khá (${t.toFixed(2)})`;
+      return `Mục tiêu (${t.toFixed(2)})`;
     }
 
-    function formatNeeded(needed) {
-      if (needed <= 0) return { text: "Đã đạt", hint: "Chỉ cần qua môn" };
-      if (needed > 4) return { text: "Không thể", hint: `Cần ${needed.toFixed(2)} (> 4.0)` };
-      let letter = "A+";
-      if (needed <= 1.0) letter = "D";
-      else if (needed <= 1.5) letter = "D+";
-      else if (needed <= 2.0) letter = "C";
-      else if (needed <= 2.5) letter = "C+";
-      else if (needed <= 3.0) letter = "B";
-      else if (needed <= 3.5) letter = "B+";
-      else if (needed <= 3.7) letter = "A";
-      return { text: `${needed.toFixed(2)} / 4.0`, hint: `TB khoảng mức ${letter}` };
+    function buildCombinations(coursesCount, neededAvg) {
+      if (coursesCount <= 0) return [];
+      const targetPoints = neededAvg * coursesCount;
+      const combos = [];
+
+      // Try mixes with A+(4.0), A(3.7), B+(3.5), B(3.0), C(2.0)
+      for (let aPlus = 0; aPlus <= coursesCount; aPlus++) {
+        for (let a = 0; a <= coursesCount - aPlus; a++) {
+          for (let bPlus = 0; bPlus <= coursesCount - aPlus - a; bPlus++) {
+            for (let b = 0; b <= coursesCount - aPlus - a - bPlus; b++) {
+              const c = coursesCount - aPlus - a - bPlus - b;
+              const pts = aPlus * 4.0 + a * 3.7 + bPlus * 3.5 + b * 3.0 + c * 2.0;
+              if (pts + 1e-6 >= targetPoints && pts - targetPoints <= 0.35 * coursesCount) {
+                // Prefer clean distributions without A+ unless needed
+                if (neededAvg <= 3.7 && aPlus > 0) continue;
+                combos.push({ aPlus, a, bPlus, b, c, diff: pts - targetPoints });
+              }
+            }
+          }
+        }
+      }
+
+      combos.sort((x, y) => x.diff - y.diff || (y.bPlus + y.b) - (x.bPlus + x.b));
+      const picked = [];
+      const seen = new Set();
+      for (const item of combos) {
+        const key = `${item.aPlus}-${item.a}-${item.bPlus}-${item.b}-${item.c}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          picked.push(item);
+        }
+        if (picked.length >= 4) break;
+      }
+      return picked;
     }
 
-    function updateCalculator() {
-      const gpaRaw = document.getElementById("currentGpa").value;
-      const creditsRaw = document.getElementById("completedCredits").value;
-      const termPoints = SUBJECTS.reduce((sum, sub, i) => sum + sub.credits * selectedGrades[i], 0);
-      const termGpa = termPoints / TERM_CREDITS;
+    function updatePlan() {
+      const gpaRaw = planGpaEl.value;
+      const doneRaw = planDoneEl.value;
+      const totalCredits = Math.max(1, Number(planTotalEl.value) || 130);
+      const targetGpa = Math.min(4, Math.max(0, Number(planTargetEl.value) || 0));
 
-      if (gpaRaw === "" || creditsRaw === "") {
-        document.getElementById("projectedGpa").textContent = "-";
-        document.getElementById("projectedRank").textContent = `Kỳ này: ${termGpa.toFixed(2)} - Nhập GPA & tín chỉ để tính`;
+      const doneCredits = doneRaw === "" ? 0 : Math.min(totalCredits, Math.max(0, Number(doneRaw) || 0));
+      const pct = Math.min(100, Math.round((doneCredits / totalCredits) * 100));
+      document.getElementById("planProgressFill").style.width = `${pct}%`;
+      document.getElementById("planProgressText").textContent = `Đã tích lũy ${doneCredits}/${totalCredits} tín chỉ`;
+
+      if (gpaRaw === "" || doneRaw === "") {
+        document.getElementById("planCurrentDisplay").textContent = "-";
+        document.getElementById("planCreditsDisplay").textContent = "/ 4.0 - Nhập GPA & tín chỉ";
+        document.getElementById("planResultTitle").textContent = "Nhập GPA & tín chỉ hiện tại";
+        document.getElementById("planRemainingCourses").textContent = "";
+        document.getElementById("planNeededAvg").textContent = "Điền số liệu ở trên để xem kế hoạch điểm cho các tín chỉ còn lại.";
+        document.getElementById("planMetrics").hidden = true;
+        document.getElementById("planWaysSection").hidden = true;
         return;
       }
 
       const currentGpa = Math.min(4, Math.max(0, Number(gpaRaw) || 0));
-      const completedCredits = Math.max(0, Number(creditsRaw) || 0);
-      const totalCredits = completedCredits + TERM_CREDITS;
-      const newGpa = (currentGpa * completedCredits + termPoints) / totalCredits;
+      const remainCredits = Math.max(0, totalCredits - doneCredits);
+      const estCourses = Math.max(1, Math.round(remainCredits / 3));
 
-      document.getElementById("projectedGpa").textContent = newGpa.toFixed(2);
-      document.getElementById("projectedRank").textContent = `Kỳ này: ${termGpa.toFixed(2)} - ${getRank(newGpa)}`;
+      document.getElementById("planCurrentDisplay").textContent = currentGpa.toFixed(2);
+      document.getElementById("planCreditsDisplay").textContent = `/ 4.0 - ${doneCredits} tín chỉ`;
+      document.getElementById("planResultTitle").textContent = `Để đạt ${getTargetLabel(targetGpa)}`;
+
+      if (remainCredits === 0) {
+        document.getElementById("planRemainingCourses").textContent = "Đã đủ tín chỉ";
+        document.getElementById("planNeededAvg").textContent =
+          currentGpa >= targetGpa
+            ? "Bạn đã hoàn thành chương trình và đạt mục tiêu."
+            : "Đã hết tín chỉ mới — cần đăng ký học cải thiện các môn điểm thấp.";
+        document.getElementById("planMetrics").hidden = true;
+        document.getElementById("planWaysSection").hidden = true;
+        return;
+      }
+
+      const neededAvg = (targetGpa * totalCredits - currentGpa * doneCredits) / remainCredits;
+      document.getElementById("planRemainingCourses").textContent = `còn ~${estCourses} môn`;
+
+      if (neededAvg <= 0) {
+        document.getElementById("planNeededAvg").textContent = `Bạn đã vượt mục tiêu! Chỉ cần qua môn cho ${remainCredits} tín chỉ còn lại.`;
+        document.getElementById("planMetrics").hidden = true;
+        document.getElementById("planWaysSection").hidden = true;
+        return;
+      }
+
+      if (neededAvg > 4.0) {
+        document.getElementById("planNeededAvg").textContent =
+          `Cần trung bình ${neededAvg.toFixed(2)} cho ${remainCredits} tín chỉ còn lại (> 4.0). Hãy học cải thiện thêm các môn điểm D/C cũ.`;
+        document.getElementById("planMetrics").hidden = true;
+        document.getElementById("planWaysSection").hidden = true;
+        return;
+      }
+
+      document.getElementById("planNeededAvg").textContent =
+        `Trung bình cần ${neededAvg.toFixed(2)} / 4.0 cho ${remainCredits} tín chỉ còn lại`;
+
+      // Budget below A (3.7): each 1 unit = 0.2 loss per course (~3TC)
+      const diffPerCourse = 3.7 - neededAvg;
+      const budget = diffPerCourse >= 0 ? Math.floor((diffPerCourse * estCourses) / 0.2 + 1e-6) : 0;
+      document.getElementById("planBudget").textContent = String(budget);
+      document.getElementById("planMetrics").hidden = false;
+
+      const combos = buildCombinations(estCourses, neededAvg);
+      const tbody = document.getElementById("planWaysBody");
+      if (combos.length === 0) {
+        document.getElementById("planWaysSection").hidden = true;
+      } else {
+        tbody.innerHTML = combos.map((c, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${c.aPlus || "-"}</td>
+            <td><strong>${c.a || "-"}</strong></td>
+            <td>${c.bPlus || "-"}</td>
+            <td>${c.b || "-"}</td>
+            <td>${c.c || "-"}</td>
+          </tr>
+        `).join("");
+        document.getElementById("planWaysSection").hidden = false;
+      }
     }
 
-    document.getElementById("currentGpa").addEventListener("input", updateCalculator);
-    document.getElementById("completedCredits").addEventListener("input", updateCalculator);
-    document.getElementById("resetGrades").addEventListener("click", () => {
-      selectedGrades.fill(3.5);
-      renderSubjects();
-      updateCalculator();
-    });
-
-    renderSubjects();
-    updateCalculator();
+    updatePlan();
   </script>
 </body>
 </html>
