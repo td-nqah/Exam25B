@@ -228,6 +228,12 @@
             name: "Tóm tắt Lập trình hướng đối tượng (C#)",
             meta: "PDF - 14 trang - 333 KB",
             url: "docs/oop-tom-tat-csharp.pdf"
+          },
+          {
+            name: "Web ôn tập OOP",
+            meta: "oopanticheck.vercel.app",
+            url: "https://oopanticheck.vercel.app/",
+            isWeb: true
           }
         ]
       }
@@ -284,8 +290,11 @@
             <div class="doc-meta">${f.meta}</div>
           </div>
           <div class="doc-actions">
-            <a class="doc-btn doc-btn-primary" href="${f.url}" target="_blank" rel="noopener">Mở xem</a>
-            <a class="doc-btn doc-btn-ghost" href="${f.url}" download>Tải về</a>
+            ${f.isWeb
+              ? `<a class="doc-btn doc-btn-primary" href="${f.url}" target="_blank" rel="noopener">Mở web &rarr;</a>`
+              : `<a class="doc-btn doc-btn-primary" href="${f.url}" target="_blank" rel="noopener">Mở xem</a>
+                 <a class="doc-btn doc-btn-ghost" href="${f.url}" download>Tải về</a>`
+            }
           </div>
         </div>
       `).join("");
