@@ -228,14 +228,14 @@
     ];
 
     const GRADES = [
-      { label: "A+ (4.0)", value: 4.0, min10: 9.0 },
-      { label: "A (3.7)", value: 3.7, min10: 8.5 },
-      { label: "B+ (3.5)", value: 3.5, min10: 8.0 },
-      { label: "B (3.0)", value: 3.0, min10: 7.0 },
-      { label: "C+ (2.5)", value: 2.5, min10: 6.5 },
-      { label: "C (2.0)", value: 2.0, min10: 5.5 },
-      { label: "D+ (1.5)", value: 1.5, min10: 5.0 },
-      { label: "D (1.0)", value: 1.0, min10: 4.0 },
+      { label: "A+ (4.0)", value: 4.0, min10: 8.95 },
+      { label: "A (3.7)", value: 3.7, min10: 8.45 },
+      { label: "B+ (3.5)", value: 3.5, min10: 7.95 },
+      { label: "B (3.0)", value: 3.0, min10: 6.95 },
+      { label: "C+ (2.5)", value: 2.5, min10: 6.45 },
+      { label: "C (2.0)", value: 2.0, min10: 5.45 },
+      { label: "D+ (1.5)", value: 1.5, min10: 4.95 },
+      { label: "D (1.0)", value: 1.0, min10: 3.95 },
       { label: "F (0.0)", value: 0.0, min10: 0.0 }
     ];
 
@@ -277,9 +277,10 @@
       const gradeObj = GRADES.find((g) => g.value === selectedGrades[idx]);
       const min10 = gradeObj ? gradeObj.min10 : 0;
       const needed = (min10 - 0.1 * ccVal - 0.3 * gkVal) / 0.6;
-      if (needed <= 0) return `Cuối kỳ (60%): Đã đủ điểm (chỉ cần > 0)`;
-      if (needed > 10) return `Cuối kỳ (60%): Không thể đạt (${needed.toFixed(2)} > 10)`;
-      return `Cuối kỳ (60%) cần: ${needed.toFixed(2)} / 10`;
+      if (needed <= 0) return `Cuối kỳ (60%): Chỉ cần qua điểm liệt`;
+      const ckRounded = Math.ceil(needed * 10 - 1e-9) / 10;
+      if (ckRounded > 10) return `Cuối kỳ (60%): Không thể đạt (${ckRounded.toFixed(1)} > 10)`;
+      return `Cuối kỳ (60%) cần: ${ckRounded.toFixed(1)} / 10`;
     }
 
     function renderSubjects() {
