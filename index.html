@@ -33,17 +33,12 @@
           <div class="exam-body">
             <div class="exam-top">
               <h2 class="exam-title">Lập trình hướng đối tượng - 3 TC</h2>
-              <div class="exam-badges">
-                <span class="pill pill-major">Chuyên ngành</span>
-                <img src="certified.png" alt="Certified" class="stamp-certified" />
-              </div>
+              <span class="pill pill-major">Chuyên ngành</span>
             </div>
-            <div class="exam-meta">
-              <span>Thực hành&amp;Vấn đáp</span>
-              <span>-</span>
-              <span>2 phòng máy (thi cùng lớp 2505HTTA)</span>
+            <div class="exam-footer">
+              <span class="exam-format">Thực hành&amp;Vấn đáp</span>
+              <button type="button" class="doc-link" data-doc="oop">Xem tài liệu &rarr;</button>
             </div>
-            <div class="exam-code">LIF2019_2505HTTB_HK1_2627_K25</div>
           </div>
         </article>
 
@@ -58,12 +53,9 @@
               <h2 class="exam-title">Chủ nghĩa xã hội khoa học - 3 TC</h2>
               <span class="pill pill-general">Học phần chung</span>
             </div>
-            <div class="exam-meta">
-              <span>Trắc nghiệm&amp;Tự luận</span>
-              <span>-</span>
-              <span>Thi chung trong cụm 20 phòng (Lớp 2)</span>
+            <div class="exam-footer">
+              <span class="exam-format">Trắc nghiệm&amp;Tự luận</span>
             </div>
-            <div class="exam-code">LIF0011_TT_HK1_2627_K25 (Lớp 1 - 3)</div>
           </div>
         </article>
 
@@ -78,12 +70,9 @@
               <h2 class="exam-title">Phân tích và thiết kế hệ thống thông tin - 3 TC</h2>
               <span class="pill pill-major">Chuyên ngành</span>
             </div>
-            <div class="exam-meta">
-              <span>Thực hành&amp;Vấn đáp</span>
-              <span>-</span>
-              <span>2 phòng máy (thi cùng lớp 2505HTTA)</span>
+            <div class="exam-footer">
+              <span class="exam-format">Thực hành&amp;Vấn đáp</span>
             </div>
-            <div class="exam-code">LIF2003_2505HTTB_HK1_2627_K25</div>
           </div>
         </article>
 
@@ -98,12 +87,9 @@
               <h2 class="exam-title">Cấu trúc máy tính và hệ điều hành - 3 TC</h2>
               <span class="pill pill-major">Chuyên ngành</span>
             </div>
-            <div class="exam-meta">
-              <span>Trắc nghiệm</span>
-              <span>-</span>
-              <span>Thi chung trong cụm 7 phòng máy</span>
+            <div class="exam-footer">
+              <span class="exam-format">Trắc nghiệm</span>
             </div>
-            <div class="exam-code">ISFI25-1007_2505HTTB_HK1_2627_K25</div>
           </div>
         </article>
       </main>
@@ -119,105 +105,134 @@
         <button type="button" class="reset-btn" id="resetScores">Đặt lại</button>
       </div>
 
-      <div class="exam-list" id="subjectList"></div>
+      <div class="grades-grid" id="subjectList"></div>
     </section>
 
     <!-- TAB 3: KẾ HOẠCH GPA -->
     <section id="tab-plan" class="tab-panel" hidden>
-      <div class="card plan-card">
-        <div class="plan-header">
-          <div>
-            <span class="stat-label">Hiện tại</span>
-            <div class="current-gpa-line">
-              <strong id="planCurrentDisplay">-</strong>
-              <span id="planCreditsDisplay">/ 4.0 - Chưa nhập tín chỉ</span>
+      <div class="plan-layout">
+        <div class="card plan-card">
+          <div class="plan-header">
+            <div>
+              <span class="stat-label">Hiện tại</span>
+              <div class="current-gpa-line">
+                <strong id="planCurrentDisplay">-</strong>
+                <span id="planCreditsDisplay">/ 4.0 - Chưa nhập tín chỉ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <label class="field">
+              <span>GPA hiện tại (0 - 4.0)</span>
+              <input type="number" id="planGpa" min="0" max="4" step="0.01" placeholder="VD: 2.98" />
+            </label>
+            <label class="field">
+              <span>Tín chỉ đã tích lũy</span>
+              <input type="number" id="planDoneCredits" min="0" max="200" step="1" placeholder="VD: 37" />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label class="field">
+              <span>GPA mục tiêu</span>
+              <input type="number" id="planTargetGpa" min="0" max="4" step="0.01" value="3.2" />
+            </label>
+            <div class="target-pills" role="group" aria-label="Chọn nhanh mục tiêu">
+              <button type="button" class="target-pill" data-target="2.5">Khá - 2.5</button>
+              <button type="button" class="target-pill active" data-target="3.2">Giỏi - 3.2</button>
+              <button type="button" class="target-pill" data-target="3.6">Xuất sắc - 3.6</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field">
+              <span>Tổng tín chỉ chương trình</span>
+              <input type="number" id="planTotalCredits" min="1" max="250" step="1" value="130" />
+            </label>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="planProgressFill" style="width: 0%"></div>
+              </div>
+              <span class="progress-label" id="planProgressText">Đã tích lũy 0/130 tín chỉ</span>
             </div>
           </div>
         </div>
 
-        <div class="input-row">
-          <label class="field">
-            <span>GPA hiện tại (0 - 4.0)</span>
-            <input type="number" id="planGpa" min="0" max="4" step="0.01" placeholder="VD: 2.98" />
-          </label>
-          <label class="field">
-            <span>Tín chỉ đã tích lũy</span>
-            <input type="number" id="planDoneCredits" min="0" max="200" step="1" placeholder="VD: 37" />
-          </label>
-        </div>
-
-        <div class="field-group">
-          <label class="field">
-            <span>GPA mục tiêu</span>
-            <input type="number" id="planTargetGpa" min="0" max="4" step="0.01" value="3.2" />
-          </label>
-          <div class="target-pills" role="group" aria-label="Chọn nhanh mục tiêu">
-            <button type="button" class="target-pill" data-target="2.5">Khá - 2.5</button>
-            <button type="button" class="target-pill active" data-target="3.2">Giỏi - 3.2</button>
-            <button type="button" class="target-pill" data-target="3.6">Xuất sắc - 3.6</button>
+        <div class="card result-card" id="planResultCard">
+          <div class="result-top">
+            <h2 id="planResultTitle">Nhập GPA &amp; tín chỉ hiện tại</h2>
+            <span class="muted-text" id="planRemainingCourses"></span>
           </div>
-        </div>
+          <p class="result-sub" id="planNeededAvg"></p>
 
-        <div class="field-group">
-          <label class="field">
-            <span>Tổng tín chỉ chương trình</span>
-            <input type="number" id="planTotalCredits" min="1" max="250" step="1" value="130" />
-          </label>
-          <div class="progress-wrap">
-            <div class="progress-track">
-              <div class="progress-fill" id="planProgressFill" style="width: 0%"></div>
+          <div class="plan-metrics" id="planMetrics" hidden>
+            <div class="metric-box">
+              <span class="metric-big" id="planBudget">-</span>
+              <span class="metric-caption">lượt được dưới A</span>
             </div>
-            <span class="progress-label" id="planProgressText">Đã tích lũy 0/130 tín chỉ</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card result-card" id="planResultCard">
-        <div class="result-top">
-          <h2 id="planResultTitle">Nhập GPA &amp; tín chỉ hiện tại</h2>
-          <span class="muted-text" id="planRemainingCourses"></span>
-        </div>
-        <p class="result-sub" id="planNeededAvg"></p>
-
-        <div class="plan-metrics" id="planMetrics" hidden>
-          <div class="metric-box">
-            <span class="metric-big" id="planBudget">-</span>
-            <span class="metric-caption">lượt được dưới A</span>
-          </div>
-          <div class="metric-box metric-guide">
-            <span class="metric-guide-title">Mỗi môn dưới A dùng</span>
-            <div class="guide-chips">
-              <span>B+ -1</span>
-              <span>B -2</span>
-              <span>C+ -3</span>
-              <span>C -4</span>
+            <div class="metric-box metric-guide">
+              <span class="metric-guide-title">Mỗi môn dưới A dùng</span>
+              <div class="guide-chips">
+                <span>B+ -1</span>
+                <span>B -2</span>
+                <span>C+ -3</span>
+                <span>C -4</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="ways-section" id="planWaysSection" hidden>
-          <h3>Các cách đạt (ước lượng cho số môn còn lại)</h3>
-          <div class="ways-table-wrap">
-            <table class="ways-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>A+ (4.0)</th>
-                  <th>A (3.7)</th>
-                  <th>B+ (3.5)</th>
-                  <th>B (3.0)</th>
-                  <th>C (2.0)</th>
-                </tr>
-              </thead>
-              <tbody id="planWaysBody"></tbody>
-            </table>
+          <div class="ways-section" id="planWaysSection" hidden>
+            <h3>Các cách đạt (ước lượng cho số môn còn lại)</h3>
+            <div class="ways-table-wrap">
+              <table class="ways-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>A+ (4.0)</th>
+                    <th>A (3.7)</th>
+                    <th>B+ (3.5)</th>
+                    <th>B (3.0)</th>
+                    <th>C (2.0)</th>
+                  </tr>
+                </thead>
+                <tbody id="planWaysBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </div>
 
+  <!-- MODAL XEM TÀI LIỆU -->
+  <div class="modal-backdrop" id="docModal" hidden role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Tài liệu ôn tập</span>
+          <h2 id="docModalTitle">Lập trình hướng đối tượng</h2>
+        </div>
+        <button type="button" class="modal-close" id="docModalClose" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="doc-list" id="docModalList"></div>
+    </div>
+  </div>
+
   <script>
+    const DOCS = {
+      oop: {
+        title: "Lập trình hướng đối tượng",
+        files: [
+          {
+            name: "Tóm tắt 4 thuộc tính của Lập trình hướng đối tượng (C#)",
+            meta: "PDF - 8 trang - 210 KB",
+            url: "docs/oop-tom-tat-4-thuoc-tinh.pdf"
+          }
+        ]
+      }
+    };
+
     const SUBJECTS = [
       { name: "Cấu trúc dữ liệu và giải thuật", credits: 3 },
       { name: "Lịch sử Đảng Cộng sản Việt Nam", credits: 2 },
@@ -250,6 +265,48 @@
           panel.hidden = !active;
         });
       });
+    });
+
+    // Document Modal
+    const docModal = document.getElementById("docModal");
+    const docModalTitle = document.getElementById("docModalTitle");
+    const docModalList = document.getElementById("docModalList");
+    const docModalClose = document.getElementById("docModalClose");
+
+    function openDocModal(key) {
+      const data = DOCS[key];
+      if (!data) return;
+      docModalTitle.textContent = data.title;
+      docModalList.innerHTML = data.files.map((f) => `
+        <div class="doc-item">
+          <div class="doc-info">
+            <div class="doc-name">${f.name}</div>
+            <div class="doc-meta">${f.meta}</div>
+          </div>
+          <div class="doc-actions">
+            <a class="doc-btn doc-btn-primary" href="${f.url}" target="_blank" rel="noopener">Mở xem</a>
+            <a class="doc-btn doc-btn-ghost" href="${f.url}" download>Tải về</a>
+          </div>
+        </div>
+      `).join("");
+      docModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDocModal() {
+      docModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".doc-link").forEach((btn) => {
+      btn.addEventListener("click", () => openDocModal(btn.dataset.doc));
+    });
+    docModalClose.addEventListener("click", closeDocModal);
+    docModal.addEventListener("click", (e) => {
+      if (e.target === docModal) closeDocModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !docModal.hidden) closeDocModal();
     });
 
     // TAB 2: 1-3-6 Score Calculator
@@ -333,10 +390,8 @@
       subjectListEl.innerHTML = SUBJECTS.map((sub, idx) => `
         <div class="card subject-card">
           <div class="subject-head">
-            <div>
-              <div class="exam-title">${sub.name}</div>
-              <div class="exam-meta"><span>${sub.credits} tín chỉ</span><span>-</span><span>Hệ số 1-3-6</span></div>
-            </div>
+            <div class="exam-title">${sub.name}</div>
+            <div class="exam-meta"><span>${sub.credits} tín chỉ</span><span>-</span><span>Hệ số 1-3-6</span></div>
           </div>
           <div class="score-inputs">
             <label class="mini-field">
@@ -410,7 +465,6 @@
       const targetPoints = neededAvg * coursesCount;
       const combos = [];
 
-      // Try mixes with A+(4.0), A(3.7), B+(3.5), B(3.0), C(2.0)
       for (let aPlus = 0; aPlus <= coursesCount; aPlus++) {
         for (let a = 0; a <= coursesCount - aPlus; a++) {
           for (let bPlus = 0; bPlus <= coursesCount - aPlus - a; bPlus++) {
@@ -418,7 +472,6 @@
               const c = coursesCount - aPlus - a - bPlus - b;
               const pts = aPlus * 4.0 + a * 3.7 + bPlus * 3.5 + b * 3.0 + c * 2.0;
               if (pts + 1e-6 >= targetPoints && pts - targetPoints <= 0.35 * coursesCount) {
-                // Prefer clean distributions without A+ unless needed
                 if (neededAvg <= 3.7 && aPlus > 0) continue;
                 combos.push({ aPlus, a, bPlus, b, c, diff: pts - targetPoints });
               }
@@ -503,7 +556,6 @@
       document.getElementById("planNeededAvg").textContent =
         `Trung bình cần ${neededAvg.toFixed(2)} / 4.0 cho ${remainCredits} tín chỉ còn lại`;
 
-      // Budget below A (3.7): each 1 unit = 0.2 loss per course (~3TC)
       const diffPerCourse = 3.7 - neededAvg;
       const budget = diffPerCourse >= 0 ? Math.floor((diffPerCourse * estCourses) / 0.2 + 1e-6) : 0;
       document.getElementById("planBudget").textContent = String(budget);
