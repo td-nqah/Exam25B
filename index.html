@@ -130,22 +130,6 @@
           </div>
           <p class="result-sub" id="planNeededAvg"></p>
 
-          <div class="plan-metrics" id="planMetrics" hidden>
-            <div class="metric-box">
-              <span class="metric-big" id="planBudget">-</span>
-              <span class="metric-caption">lượt được dưới A</span>
-            </div>
-            <div class="metric-box metric-guide">
-              <span class="metric-guide-title">Mỗi môn dưới A dùng</span>
-              <div class="guide-chips">
-                <span>B+ -1</span>
-                <span>B -2</span>
-                <span>C+ -3</span>
-                <span>C -4</span>
-              </div>
-            </div>
-          </div>
-
           <div class="ways-section" id="planWaysSection" hidden>
             <h3>Các cách đạt (ước lượng cho số môn còn lại)</h3>
             <div class="ways-table-wrap">
@@ -506,7 +490,6 @@
         document.getElementById("planResultTitle").textContent = "Nhập GPA & tín chỉ hiện tại";
         document.getElementById("planRemainingCourses").textContent = "";
         document.getElementById("planNeededAvg").textContent = "Điền số liệu ở trên để xem kế hoạch điểm cho các tín chỉ còn lại.";
-        document.getElementById("planMetrics").hidden = true;
         document.getElementById("planWaysSection").hidden = true;
         return;
       }
@@ -525,7 +508,6 @@
           currentGpa >= targetGpa
             ? "Bạn đã hoàn thành chương trình và đạt mục tiêu."
             : "Đã hết tín chỉ mới — cần đăng ký học cải thiện các môn điểm thấp.";
-        document.getElementById("planMetrics").hidden = true;
         document.getElementById("planWaysSection").hidden = true;
         return;
       }
@@ -535,7 +517,6 @@
 
       if (neededAvg <= 0) {
         document.getElementById("planNeededAvg").textContent = `Bạn đã vượt mục tiêu! Chỉ cần qua môn cho ${remainCredits} tín chỉ còn lại.`;
-        document.getElementById("planMetrics").hidden = true;
         document.getElementById("planWaysSection").hidden = true;
         return;
       }
@@ -543,18 +524,12 @@
       if (neededAvg > 4.0) {
         document.getElementById("planNeededAvg").textContent =
           `Cần trung bình ${neededAvg.toFixed(2)} cho ${remainCredits} tín chỉ còn lại (> 4.0). Hãy học cải thiện thêm các môn điểm D/C cũ.`;
-        document.getElementById("planMetrics").hidden = true;
         document.getElementById("planWaysSection").hidden = true;
         return;
       }
 
       document.getElementById("planNeededAvg").textContent =
         `Trung bình cần ${neededAvg.toFixed(2)} / 4.0 cho ${remainCredits} tín chỉ còn lại`;
-
-      const diffPerCourse = 3.7 - neededAvg;
-      const budget = diffPerCourse >= 0 ? Math.floor((diffPerCourse * estCourses) / 0.2 + 1e-6) : 0;
-      document.getElementById("planBudget").textContent = String(budget);
-      document.getElementById("planMetrics").hidden = false;
 
       const combos = buildCombinations(estCourses, neededAvg);
       const tbody = document.getElementById("planWaysBody");
