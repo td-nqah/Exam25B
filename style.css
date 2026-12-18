@@ -197,27 +197,6 @@ button:focus:not(:focus-visible) {
   line-height: 1.35;
 }
 
-.pill {
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.pill-major {
-  background: var(--primary-soft);
-  color: var(--primary-hover);
-  border: 1px solid #dbeafe;
-}
-
-.pill-general {
-  background: var(--surface-soft);
-  color: #475569;
-  border: 1px solid var(--border);
-}
-
 .exam-footer {
   display: flex;
   align-items: center;
@@ -663,67 +642,6 @@ button:focus:not(:focus-visible) {
   color: #334155;
 }
 
-.plan-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 10px;
-}
-
-.metric-box {
-  background: var(--primary-soft);
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.metric-big {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--primary);
-  line-height: 1.1;
-}
-
-.metric-caption {
-  font-size: 0.78rem;
-  color: var(--primary-hover);
-  margin-top: 4px;
-}
-
-.metric-guide {
-  background: var(--bg);
-  border-color: var(--border);
-  align-items: flex-start;
-  text-align: left;
-  gap: 8px;
-}
-
-.metric-guide-title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.guide-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.guide-chips span {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 3px 9px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #334155;
-}
-
 .ways-section h3 {
   font-size: 0.94rem;
   font-weight: 700;
@@ -821,9 +739,5 @@ button:focus:not(:focus-visible) {
 
   .doc-actions {
     justify-content: flex-end;
-  }
-
-  .plan-metrics {
-    grid-template-columns: 1fr;
   }
 }
