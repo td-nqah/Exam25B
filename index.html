@@ -230,21 +230,31 @@
       plan: document.getElementById("tab-plan")
     };
 
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.tab;
-        tabBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        Object.entries(panels).forEach(([key, panel]) => {
-          const active = key === target;
-          panel.classList.toggle("active", active);
-          panel.hidden = !active;
-        });
+    function activateTab(target) {
+      if (!panels[target]) return;
+      tabBtns.forEach((b) => {
+        const active = b.dataset.tab === target;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
       });
+      Object.entries(panels).forEach(([key, panel]) => {
+        const active = key === target;
+        panel.classList.toggle("active", active);
+        panel.hidden = !active;
+      });
+      try {
+        localStorage.setItem("activeTab", target);
+      } catch (_) {}
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
     });
+
+    try {
+      const savedTab = localStorage.getItem("activeTab");
+      if (savedTab && panels[savedTab]) activateTab(savedTab);
+    } catch (_) {}
 
     // Document Modal
     const docModal = document.getElementById("docModal");
