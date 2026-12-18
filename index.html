@@ -24,24 +24,7 @@
       </header>
 
       <main class="exam-list" aria-label="Danh sách môn thi">
-        <article class="exam-item">
-          <div class="exam-when">
-            <span class="exam-day">14/12</span>
-            <span class="exam-weekday">Thứ Hai</span>
-            <span class="exam-time">15h30</span>
-          </div>
-          <div class="exam-body">
-            <div class="exam-top">
-              <h2 class="exam-title">Chủ nghĩa xã hội khoa học - 3 TC</h2>
-              <span class="pill pill-general">Học phần chung</span>
-            </div>
-            <div class="exam-footer">
-              <span class="exam-format">Trắc nghiệm&amp;Tự luận</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="exam-item">
+        <article class="exam-item" data-exam-time="2026-12-21T13:30:00+07:00">
           <div class="exam-when">
             <span class="exam-day">21/12</span>
             <span class="exam-weekday">Thứ Hai</span>
@@ -58,10 +41,9 @@
           </div>
         </article>
 
-        <article class="exam-item">
+        <article class="exam-item" data-exam-time="2026-12-30T08:00:00+07:00">
           <div class="exam-when">
             <span class="exam-day">30/12</span>
-            <span class="exam-weekday">Thứ Tư</span>
             <span class="exam-time">8h00</span>
           </div>
           <div class="exam-body">
@@ -235,6 +217,23 @@
       { name: "Phân tích và thiết kế hệ thống thông tin", credits: 3 },
       { name: "Cấu trúc máy tính và hệ điều hành", credits: 3 }
     ];
+
+    // Auto-remove exams whose scheduled time has passed
+    function prunePastExams() {
+      const now = Date.now();
+      const list = document.querySelector("#tab-schedule .exam-list");
+      if (!list) return;
+      list.querySelectorAll(".exam-item[data-exam-time]").forEach((item) => {
+        const examTs = Date.parse(item.dataset.examTime);
+        if (!Number.isNaN(examTs) && now > examTs) {
+          item.remove();
+        }
+      });
+      if (list.querySelectorAll(".exam-item").length === 0) {
+        list.innerHTML = `<div class="card"><p class="hero-sub" style="margin-top:0;text-align:center;">Đã hoàn thành tất cả các môn thi học kỳ này.</p></div>`;
+      }
+    }
+    prunePastExams();
 
     // Tab switching
     const tabBtns = document.querySelectorAll(".tab-btn");
