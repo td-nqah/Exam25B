@@ -65,7 +65,7 @@
     <section id="tab-grades" class="tab-panel" hidden>
       <div class="card summary-banner">
         <div>
-          <span class="stat-label">Điểm trung bình kỳ này (đã nhập)</span>
+          <span class="stat-label">Điểm trung bình kỳ này</span>
           <div class="banner-score" id="termGpaDisplay">-</div>
         </div>
         <button type="button" class="reset-btn" id="resetScores">Đặt lại</button>
@@ -332,7 +332,7 @@
           const txtA = needA > 10 ? "A (>10)" : `A cần ${Math.max(0, needA).toFixed(1)}`;
           return { ready: false, hint: `Gợi ý CK: ${txtB} - ${txtA}` };
         }
-        return { ready: false, hint: "Nhập đủ CC, GK, CK để tính điểm TB" };
+        return { ready: false, hint: "Nhập điểm để tiếp tục" };
       }
 
       const ccV = Math.min(10, Math.max(0, Number(cc) || 0));
