@@ -19,6 +19,16 @@ const DOCS = {
         isWeb: true
       }
     ]
+  },
+  pttkht: {
+    title: "Phân tích và thiết kế hệ thống thông tin",
+    files: [
+      {
+        name: "Bộ câu hỏi ôn tập vấn đáp tổng quát (LIF2003)",
+        meta: "DOCX - 5 trang - 39 KB",
+        url: "docs/pttkht-bo-cau-hoi-van-dap.docx"
+      }
+    ]
   }
 };
 
