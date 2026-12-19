@@ -211,21 +211,19 @@ button:focus:not(:focus-visible) {
 }
 
 .doc-link {
-  border: 1px solid var(--primary-border);
-  background: var(--primary-soft);
+  border: none;
+  background: transparent;
   color: var(--primary);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: 0;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
 
 .doc-link:hover {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
+  color: var(--primary-hover);
+  transform: translateX(2px);
 }
 
 .exam-meta {
